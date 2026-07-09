@@ -1,0 +1,15 @@
+{
+  "name": "smart-calc",
+  "version": "1.0.0",
+  "description": "Smart Calculator web app with AI chat and backend OpenAI endpoint.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

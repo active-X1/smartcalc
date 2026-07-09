@@ -1,0 +1,9 @@
+{
+  "name": "SmartCalc Pro",
+  "short_name": "SmartCalc",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "description": "A polished calculator for desktop and Android"
+}
