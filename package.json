@@ -1,15 +1,16 @@
 {
-  "name": "smart-calc",
-  "version": "1.0.0",
-  "description": "Smart Calculator web app with AI chat and backend OpenAI endpoint.",
-  "main": "server.js",
+  "name": "smartcalc-pro",
+  "version": "2.0.0",
+  "description": "SmartCalc Pro - scientific calculator, tools and AI study companion (Android via Capacitor)",
+  "private": true,
   "scripts": {
-    "start": "node server.js"
+    "test": "node scripts/engine.test.js",
+    "serve": "npx --yes serve www",
+    "apk": "bash scripts/build-apk.sh"
   },
   "dependencies": {
-    "express": "^4.18.4"
-  },
-  "engines": {
-    "node": ">=18"
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
   }
 }

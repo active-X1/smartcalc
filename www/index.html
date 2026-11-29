@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1f">
+<title>SmartCalc Pro</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 01-7.8-7.8l9-9a3.7 3.7 0 015.2 5.2l-9 9a1.8 1.8 0 01-2.6-2.6l8.3-8.3"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- CALCULATOR (home) -->
+  <section class="screen on" id="s-calc">
+    <header class="bar">
+      <button class="ib" id="toTools" aria-label="Open tools"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div class="seg" id="modeSeg">
+        <button data-m="simple">Simple</button>
+        <button data-m="sci">Scientific</button>
+      </div>
+      <button class="ib" id="histBtn" aria-label="History"><svg class="ic"><use href="#i-clock"/></svg></button>
+    </header>
+    <div class="disp" id="disp"><div id="expr">0</div><div id="res"></div></div>
+    <div class="sci" id="sci"></div>
+    <div class="pad" id="pad"></div>
+    <div class="sheet" id="hist">
+      <div class="sh"><b>History</b><span><button class="lnk" id="histClear">Clear</button><button class="lnk" id="histClose">Close</button></span></div>
+      <div id="histList"></div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="screen" id="s-tools">
+    <header class="bar">
+      <button class="ib" data-back aria-label="Back to calculator"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div class="ttl">Tools</div>
+      <button class="ib" id="themeBtn" aria-label="Toggle theme">🌙</button>
+    </header>
+    <div class="scroll">
+      <button class="card hero" data-go="ai"><span class="em">✦</span><span><b>AI Study Companion</b><small>Math · Physics · Chemistry — snap a problem, learn it step by step</small></span></button>
+      <div class="grid2">
+        <button class="card" data-go="age"><span class="em">🎂</span><b>Age Calculator</b><small>Exact age &amp; next birthday</small></button>
+        <button class="card" data-go="cur"><span class="em">💱</span><b>Currency</b><small>Live exchange rates</small></button>
+        <button class="card" data-go="unit"><span class="em">📏</span><b>Unit Converter</b><small>Length, mass, temp &amp; more</small></button>
+        <button class="card" data-back><span class="em">🧮</span><b>Calculator</b><small>Simple &amp; scientific</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGE -->
+  <section class="screen" id="s-age">
+    <header class="bar"><button class="ib" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">Age Calculator</div><span class="sp"></span></header>
+    <div class="scroll">
+      <label class="fl">Date of birth<input type="date" id="dob"></label>
+      <label class="fl">Age at date<input type="date" id="asof"></label>
+      <div id="ageOut" class="cards"></div>
+    </div>
+  </section>
+
+  <!-- CURRENCY -->
+  <section class="screen" id="s-cur">
+    <header class="bar"><button class="ib" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">Currency</div><span class="sp"></span></header>
+    <div class="scroll">
+      <label class="fl">Amount<input id="curAmt" type="number" inputmode="decimal" value="1"></label>
+      <div class="swaprow">
+        <label class="fl">From<select id="curFrom"></select></label>
+        <button class="ib sw" id="curSwap" aria-label="Swap"><svg class="ic"><use href="#i-swap"/></svg></button>
+        <label class="fl">To<select id="curTo"></select></label>
+      </div>
+      <div class="bigout" id="curOut">—</div>
+      <p class="mut" id="curRate"></p>
+      <p class="mut" id="curStat"></p>
+    </div>
+  </section>
+
+  <!-- UNITS -->
+  <section class="screen" id="s-unit">
+    <header class="bar"><button class="ib" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">Unit Converter</div><span class="sp"></span></header>
+    <div class="scroll">
+      <div class="chips" id="unitCats"></div>
+      <label class="fl">Value<input id="unitVal" type="number" inputmode="decimal" value="1"></label>
+      <div class="swaprow">
+        <label class="fl">From<select id="unitFrom"></select></label>
+        <button class="ib sw" id="unitSwap" aria-label="Swap"><svg class="ic"><use href="#i-swap"/></svg></button>
+        <label class="fl">To<select id="unitTo"></select></label>
+      </div>
+      <div class="bigout" id="unitOut">—</div>
+    </div>
+  </section>
+
+  <!-- AI STUDY COMPANION -->
+  <section class="screen" id="s-ai">
+    <div id="scrim"></div>
+    <aside id="drawer">
+      <div class="dh"><button class="newbtn" id="newChat"><svg class="ic"><use href="#i-plus"/></svg> New chat</button></div>
+      <div class="dl" id="chatList"></div>
+      <div class="df"><button class="lnk" id="openSettings">⚙ Settings</button><small id="modelName"></small></div>
+    </aside>
+    <header class="bar">
+      <button class="ib" data-back aria-label="Back to tools"><svg class="ic"><use href="#i-back"/></svg></button>
+      <button class="ib" id="menuBtn" aria-label="Chats"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="ttl">Study Companion</div>
+      <button class="ib" id="saveBtn" aria-label="Save chat"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+    </header>
+    <div id="msgs"></div>
+    <div id="attach"></div>
+    <div class="composer">
+      <button class="ib" id="clipBtn" aria-label="Attach image"><svg class="ic"><use href="#i-clip"/></svg></button>
+      <textarea id="in" rows="1" placeholder="Ask a question…"></textarea>
+      <button class="send" id="sendBtn" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+    </div>
+    <div class="modal" id="settings">
+      <div class="mbox">
+        <h3>AI settings</h3>
+        <p class="mut" id="setMsg">Your key stays on this device and is only sent to OpenRouter. Get one at openrouter.ai/keys</p>
+        <label class="fl">OpenRouter API key<input id="keyIn" type="password" placeholder="sk-or-v1-…" autocomplete="off"></label>
+        <label class="fl">Model (needs image support for photos)<input id="modelIn" list="models" placeholder="openai/gpt-4o-mini"></label>
+        <datalist id="models"></datalist>
+        <label class="fl">Explain at level<select id="levelIn"><option>Beginner</option><option>High school</option><option>University</option></select></label>
+        <div class="mact"><button class="lnk" id="setCancel">Cancel</button><button class="pill" id="setSave">Save</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="toast"></div>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ai.js"></script>
+</body>
+</html>
