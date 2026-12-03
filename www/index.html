@@ -5,8 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f7f3ec">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="SmartCalc Pro — a fast calculator, study tools and AI Study Companion.">
+<meta name="application-name" content="SmartCalc Pro">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SmartCalc">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
 <title>SmartCalc Pro</title>
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -160,3 +168,15 @@
 <script src="js/ai.js"></script>
 </body>
 </html>
+
+<script>
+  // Enable offline/PWA support on HTTPS web hosting, but leave native Capacitor builds alone.
+  if ("serviceWorker" in navigator && location.protocol === "https:" &&
+      !location.protocol.startsWith("capacitor")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/service-worker.js").catch((error) => {
+        console.warn("SmartCalc offline support could not be enabled:", error);
+      });
+    });
+  }
+</script>
