@@ -1,6 +1,6 @@
 {
-  "appId": "com.activex.smartcalc",
+  "appId": "com.cyrusakacha.smartcalc",
   "appName": "SmartCalc Pro",
   "webDir": "www",
-  "backgroundColor": "#0a0f1f"
+  "backgroundColor": "#f7f3ec"
 }

@@ -1,32 +1,27 @@
-# SmartCalc Pro
+# SmartCalc Pro 3.0
 
-Scientific calculator + tools + AI study companion, packaged as an Android app with Capacitor.
+Calculator + tools + AI study companion, packaged for Android with Capacitor.
 
-- **Calculator** (opens first): Simple / Scientific toggle. Scrollable scientific keys on top (sin, cos, tan, inverses, hyperbolics, log, ln, log₂, √, ∛, x², x³, xʸ, 10ˣ, eˣ, 1/x, x!, |x|, π, e, mod, Ans, Rand, Deg/Rad), number pad below, history, live result preview. Uses a safe parser (no `eval`).
-- **Back arrow (top-left)** → Tools: AI Study Companion, Age Calculator, Currency (live rates, offline fallback), Unit Converter, theme toggle.
-- **AI Study Companion** (OpenRouter): step-by-step tutor for Math, Physics and Chemistry. Attach photos (up to 4) and it reads and teaches the problem. Sidebar of saved chats. **A chat is only stored if you tap the bookmark**; unsaved chats are gone when you leave them. Once saved, new messages update it automatically.
+## What's inside
+- **Calculator** – Simple, Scientific (two-line display, two rows of scientific keys) and **Programmer** (Hex · Dec · Oct · Bin, AND/OR/XOR/NOT/shifts/mod, live conversion), memory keys, history.
+- **Tools** (grid icon) – search, favourites, categories. No back button; a Calculator button returns home.
+  Percentage, Equations (linear, quadratic, 2×2, 3×3 with step-by-step *Solution*), Average, Proportion, Shapes, Bodies,
+  Length, Speed, Temperature, Weight, Area, Volume, Time, Data, Currency (live rates, cached offline), Tip, BMI, Age, Date difference, Loan.
+  Tap any result to copy it.
+- **Study Companion** – solves equations, geometry, percentages and basic physics **on-device** (`www/js/solver.js`); everything else
+  (and photos/PDFs) goes to OpenRouter. Copy/Share on each answer, save + rename chats, `+` for camera / photos / documents.
+- **Study tools** – Formula Sheets (Maths / Physics / Chemistry with explanations, units, examples, copy and Ask AI), GPA / CGPA (5.0 and 4.0), Graph Plotter, Fractions, Matrix.
+- **Editable cursor** – tap or slide on the expression (or use ‹ ›) to fix a mistake without clearing.
+- **Settings** – theme (system / dark / light), decimals, number format, angle unit, key vibration.
+- **Docs** and **Support the developer** are in the ≡ menu.
 
-## Get the APK (easiest: GitHub Actions)
-1. Create a GitHub repo and push this folder.
-2. Open the **Actions** tab → **Build APK** → *Run workflow* (it also runs on every push).
-3. When it finishes, download **SmartCalc-Pro-APK** from the run page, unzip, and install `app-debug.apk` on your phone (allow "install unknown apps").
-
-## Build locally
-Needs Node 18+, JDK 17 and the Android SDK (`ANDROID_HOME` set).
+## Develop
+```bash
+npm test          # engine, solver and programmer-mode tests
+npm run serve     # open www/ in a browser
 ```
-npm test          # calculator engine tests
-npm run apk       # -> android/app/build/outputs/apk/debug/app-debug.apk
-```
-Or `npx cap add android && npx cap open android` and build from Android Studio.
+## App icon
+`python3 scripts/make-icons.py` regenerates the launcher icons into `resources/` (adaptive + legacy + round). `scripts/build-apk.sh` copies them into the Android project.
 
-## First run
-Tools → AI Study Companion → **Settings**: paste your OpenRouter key (openrouter.ai/keys) and pick a model.
-For photo problems choose a model with image input; the Settings list suggests only those when online.
-The key is stored on the device only and sent only to OpenRouter.
-
-## Try it in a browser
-`npm run serve` (or open `www/index.html`).
-
-## Later
-- Custom icon/splash: `npm i -D @capacitor/assets`, add `assets/icon.png` (1024px), run `npx capacitor-assets generate --android`.
-- Play Store release needs a signed release build (`./gradlew bundleRelease`) and your own keystore.
+## Build the APK
+Unchanged: push a tag (`git tag v3.0.0 && git push --tags`) and GitHub Actions builds the APK, or run `npm run apk` locally.

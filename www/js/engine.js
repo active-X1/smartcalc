@@ -130,7 +130,74 @@
     return parseFloat(n.toPrecision(12)).toString();
   }
 
-  const api = { evaluate, format };
+  /* ---------- programmer mode: integer maths in base 2/8/10/16 (BigInt, 64-bit display) ---------- */
+  const DIG = '0123456789ABCDEF';
+  function parseInt2(s, base) {
+    let v = 0n; const B = BigInt(base);
+    for (const ch of s.toUpperCase()) {
+      const d = DIG.indexOf(ch);
+      if (d < 0 || d >= base) throw new Error('digit');
+      v = v * B + BigInt(d);
+    }
+    return v;
+  }
+  function progEval(src, base) {
+    const re = /\s*(AND|OR|XOR|NOT|MOD|<<|>>|[0-9A-F]+|[+\-−×÷*\/()])/gy;
+    const t = []; let m, last = 0;
+    src = String(src).toUpperCase();
+    while (last < src.length && (m = re.exec(src))) { t.push(m[1]); last = re.lastIndex; }
+    if (src.slice(last).trim()) throw new Error('syntax');
+    let i = 0;
+    const bad = () => { throw new Error('syntax'); };
+    const pk = () => t[i];
+    function or() { let v = xor(); while (pk() === 'OR') { i++; v |= xor(); } return v; }
+    function xor() { let v = and(); while (pk() === 'XOR') { i++; v ^= and(); } return v; }
+    function and() { let v = shift(); while (pk() === 'AND') { i++; v &= shift(); } return v; }
+    function shift() {
+      let v = add();
+      while (pk() === '<<' || pk() === '>>') { const o = t[i++], n = add(); if (n < 0n || n > 64n) throw new Error('math'); v = o === '<<' ? v << n : v >> n; }
+      return v;
+    }
+    function add() { let v = mul(); while (pk() === '+' || pk() === '-' || pk() === '−') { const o = t[i++], r = mul(); v = o === '+' ? v + r : v - r; } return v; }
+    function mul() {
+      let v = un();
+      for (;;) {
+        const o = pk();
+        if (o === '×' || o === '*') { i++; v *= un(); }
+        else if (o === '÷' || o === '/') { i++; const r = un(); if (r === 0n) throw new Error('math'); v /= r; }
+        else if (o === 'MOD') { i++; const r = un(); if (r === 0n) throw new Error('math'); v = ((v % r) + r) % r; }
+        else return v;
+      }
+    }
+    function un() {
+      const o = pk();
+      if (o === '-' || o === '−') { i++; return -un(); }
+      if (o === '+') { i++; return un(); }
+      if (o === 'NOT') { i++; return ~un(); }
+      return prim();
+    }
+    function prim() {
+      const k = t[i++];
+      if (k === undefined) bad();
+      if (k === '(') { const v = or(); if (t[i] === ')') i++; else if (t[i] !== undefined) bad(); return v; }
+      if (/^[0-9A-F]+$/.test(k) && !['AND', 'OR', 'XOR', 'NOT', 'MOD'].includes(k)) return parseInt2(k, base);
+      return bad();
+    }
+    const v = or();
+    if (i < t.length) bad();
+    return BigInt.asIntN(64, v);
+  }
+  function toBase(n, base) {
+    n = BigInt(n);
+    if (base === 10) return n.toString();
+    return BigInt.asUintN(64, n).toString(base).toUpperCase();
+  }
+  function convertExpr(ex, from, to) {
+    if (from === to) return ex;
+    return ex.replace(/\b[0-9A-F]+\b/gi, (w) => { try { return toBase(parseInt2(w, from), to); } catch { return w; } });
+  }
+
+  const api = { evaluate, format, progEval, toBase, convertExpr, parseInt2 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Engine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

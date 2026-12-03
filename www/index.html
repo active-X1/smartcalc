@@ -3,23 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0a0f1f">
+<meta name="theme-color" content="#f7f3ec">
+<meta name="color-scheme" content="light dark">
 <title>SmartCalc Pro</title>
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
-  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 01-7.8-7.8l9-9a3.7 3.7 0 015.2 5.2l-9 9a1.8 1.8 0 01-2.6-2.6l8.3-8.3"/></symbol>
   <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M13 17h8M17 13v8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4.5M2 13v3M22 13v3M9.5 17c1.5 1 3.5 1 5 0"/><circle cx="12" cy="3.6" r="1.1" fill="currentColor"/><circle cx="9" cy="13" r="1.4" fill="currentColor"/><circle cx="15" cy="13" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5zM4 21.5A2.5 2.5 0 006.5 19H20v3H6.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
 </svg>
 
 <div id="app">
@@ -27,14 +45,28 @@
   <!-- CALCULATOR (home) -->
   <section class="screen on" id="s-calc">
     <header class="bar">
-      <button class="ib" id="toTools" aria-label="Open tools"><svg class="ic"><use href="#i-back"/></svg></button>
+      <button class="ib" id="toTools" aria-label="Open tools"><svg class="ic"><use href="#i-grid"/></svg></button>
       <div class="seg" id="modeSeg">
         <button data-m="simple">Simple</button>
         <button data-m="sci">Scientific</button>
+        <button data-m="prog">Programmer</button>
       </div>
       <button class="ib" id="histBtn" aria-label="History"><svg class="ic"><use href="#i-clock"/></svg></button>
     </header>
-    <div class="disp" id="disp"><div id="expr">0</div><div id="res"></div></div>
+    <div class="disp" id="disp">
+      <div class="dtop"><span id="baseTag">DEC</span><span class="nudge"><button data-k="CL" aria-label="Cursor left">‹</button><button data-k="CR" aria-label="Cursor right">›</button></span><span id="memTag"></span></div>
+      <div id="expr">0</div>
+      <div id="res"></div>
+      <div id="bases"></div>
+    </div>
+    <div class="memrow" id="memRow">
+      <button data-k="MC">MC</button><button data-k="MR">MR</button><button data-k="M+">M+</button><button data-k="M-">M−</button>
+    </div>
+    <div class="progbar" id="progBar">
+      <div class="basetabs" id="baseTabs"><button data-b="10">Dec</button><button data-b="16">Hex</button><button data-b="8">Oct</button><button data-b="2">Bin</button></div>
+      <div class="hexrow" id="hexRow"></div>
+      <div class="bitrow" id="bitRow"></div>
+    </div>
     <div class="sci" id="sci"></div>
     <div class="pad" id="pad"></div>
     <div class="sheet" id="hist">
@@ -43,103 +75,88 @@
     </div>
   </section>
 
-  <!-- TOOLS -->
+  <!-- TOOLS HOME: no back button, only the calculator button -->
   <section class="screen" id="s-tools">
+    <div class="scroll" id="thome">
+      <div class="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Search tools" autocomplete="off">
+        <button class="ib flat" id="viewBtn" aria-label="Switch layout"><svg class="ic"><use href="#i-grid"/></svg></button>
+      </div>
+      <button class="aihero" id="aiHero" aria-label="Open Study Companion">
+        <span class="botbtn"><svg class="ic"><use href="#i-bot"/></svg></span>
+        <span class="aimsg"><b>Study Companion</b><span id="aiLine"></span></span>
+      </button>
+      <div id="tlist"></div>
+      <div class="gap"></div>
+    </div>
+    <div class="bbar">
+      <button class="ib flat" id="menuBtn" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <button class="ib flat" id="setBtn" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
+    </div>
+    <button class="fab ext" id="fabCalc"><svg class="ic"><use href="#i-calc"/></svg><span>Calculator</span></button>
+  </section>
+
+  <!-- A TOOL -->
+  <section class="screen" id="s-tool">
     <header class="bar">
-      <button class="ib" data-back aria-label="Back to calculator"><svg class="ic"><use href="#i-back"/></svg></button>
-      <div class="ttl">Tools</div>
-      <button class="ib" id="themeBtn" aria-label="Toggle theme">🌙</button>
+      <button class="ib flat" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="sp"></span>
+      <button class="ib flat" id="favBtn" aria-label="Favourite"><svg class="ic"><use href="#i-heart"/></svg></button>
+      <button class="ib flat" id="shareBtn" aria-label="Share"><svg class="ic"><use href="#i-share"/></svg></button>
     </header>
-    <div class="scroll">
-      <button class="card hero" data-go="ai"><span class="em">✦</span><span><b>AI Study Companion</b><small>Math · Physics · Chemistry — snap a problem, learn it step by step</small></span></button>
-      <div class="grid2">
-        <button class="card" data-go="age"><span class="em">🎂</span><b>Age Calculator</b><small>Exact age &amp; next birthday</small></button>
-        <button class="card" data-go="cur"><span class="em">💱</span><b>Currency</b><small>Live exchange rates</small></button>
-        <button class="card" data-go="unit"><span class="em">📏</span><b>Unit Converter</b><small>Length, mass, temp &amp; more</small></button>
-        <button class="card" data-back><span class="em">🧮</span><b>Calculator</b><small>Simple &amp; scientific</small></button>
-      </div>
-    </div>
+    <div class="scroll" id="tbody"></div>
+    <button class="fab" id="fabCalc2" aria-label="Calculator"><svg class="ic"><use href="#i-calc"/></svg></button>
   </section>
 
-  <!-- AGE -->
-  <section class="screen" id="s-age">
-    <header class="bar"><button class="ib" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">Age Calculator</div><span class="sp"></span></header>
-    <div class="scroll">
-      <label class="fl">Date of birth<input type="date" id="dob"></label>
-      <label class="fl">Age at date<input type="date" id="asof"></label>
-      <div id="ageOut" class="cards"></div>
-    </div>
-  </section>
-
-  <!-- CURRENCY -->
-  <section class="screen" id="s-cur">
-    <header class="bar"><button class="ib" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">Currency</div><span class="sp"></span></header>
-    <div class="scroll">
-      <label class="fl">Amount<input id="curAmt" type="number" inputmode="decimal" value="1"></label>
-      <div class="swaprow">
-        <label class="fl">From<select id="curFrom"></select></label>
-        <button class="ib sw" id="curSwap" aria-label="Swap"><svg class="ic"><use href="#i-swap"/></svg></button>
-        <label class="fl">To<select id="curTo"></select></label>
-      </div>
-      <div class="bigout" id="curOut">—</div>
-      <p class="mut" id="curRate"></p>
-      <p class="mut" id="curStat"></p>
-    </div>
-  </section>
-
-  <!-- UNITS -->
-  <section class="screen" id="s-unit">
-    <header class="bar"><button class="ib" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">Unit Converter</div><span class="sp"></span></header>
-    <div class="scroll">
-      <div class="chips" id="unitCats"></div>
-      <label class="fl">Value<input id="unitVal" type="number" inputmode="decimal" value="1"></label>
-      <div class="swaprow">
-        <label class="fl">From<select id="unitFrom"></select></label>
-        <button class="ib sw" id="unitSwap" aria-label="Swap"><svg class="ic"><use href="#i-swap"/></svg></button>
-        <label class="fl">To<select id="unitTo"></select></label>
-      </div>
-      <div class="bigout" id="unitOut">—</div>
-    </div>
-  </section>
-
-  <!-- AI STUDY COMPANION -->
+  <!-- AI STUDY COMPANION: no back button, floating home + calculator -->
   <section class="screen" id="s-ai">
     <div id="scrim"></div>
     <aside id="drawer">
       <div class="dh"><button class="newbtn" id="newChat"><svg class="ic"><use href="#i-plus"/></svg> New chat</button></div>
       <div class="dl" id="chatList"></div>
-      <div class="df"><button class="lnk" id="openSettings">⚙ Settings</button><small id="modelName"></small></div>
+      <div class="df"><button class="lnk" id="openSettings">AI settings</button><small id="modelName"></small></div>
     </aside>
     <header class="bar">
-      <button class="ib" data-back aria-label="Back to tools"><svg class="ic"><use href="#i-back"/></svg></button>
-      <button class="ib" id="menuBtn" aria-label="Chats"><svg class="ic"><use href="#i-menu"/></svg></button>
-      <div class="ttl">Study Companion</div>
-      <button class="ib" id="saveBtn" aria-label="Save chat"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+      <button class="ib flat" id="chatMenu" aria-label="Chats"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <button class="ttl" id="aiTitle">Study Companion</button>
+      <button class="ib flat" id="saveBtn" aria-label="Save chat"><svg class="ic"><use href="#i-bookmark"/></svg></button>
     </header>
     <div id="msgs"></div>
+    <div class="aifloat">
+      <button class="fl2" id="aiHome" aria-label="Tools"><svg class="ic"><use href="#i-home"/></svg></button>
+      <button class="fl2" id="aiCalc" aria-label="Calculator"><svg class="ic"><use href="#i-calc"/></svg></button>
+    </div>
     <div id="attach"></div>
     <div class="composer">
-      <button class="ib" id="clipBtn" aria-label="Attach image"><svg class="ic"><use href="#i-clip"/></svg></button>
+      <button class="ib flat" id="plusBtn" aria-label="Add"><svg class="ic"><use href="#i-plus"/></svg></button>
       <textarea id="in" rows="1" placeholder="Ask a question…"></textarea>
       <button class="send" id="sendBtn" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
-      <input type="file" id="file" accept="image/*" multiple hidden>
-    </div>
-    <div class="modal" id="settings">
-      <div class="mbox">
-        <h3>AI settings</h3>
-        <p class="mut" id="setMsg">Your key stays on this device and is only sent to OpenRouter. Get one at openrouter.ai/keys</p>
-        <label class="fl">OpenRouter API key<input id="keyIn" type="password" placeholder="sk-or-v1-…" autocomplete="off"></label>
-        <label class="fl">Model (needs image support for photos)<input id="modelIn" list="models" placeholder="openai/gpt-4o-mini"></label>
-        <datalist id="models"></datalist>
-        <label class="fl">Explain at level<select id="levelIn"><option>Beginner</option><option>High school</option><option>University</option></select></label>
-        <div class="mact"><button class="lnk" id="setCancel">Cancel</button><button class="pill" id="setSave">Save</button></div>
-      </div>
+      <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+      <input type="file" id="fImg" accept="image/*" multiple hidden>
+      <input type="file" id="fDoc" accept=".pdf,.txt,.md,.csv,.json,text/plain,application/pdf" multiple hidden>
     </div>
   </section>
+
+  <!-- DOCS -->
+  <section class="screen" id="s-docs">
+    <header class="bar">
+      <button class="ib flat" data-back aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div class="ttl">Docs</div><span class="sp"></span>
+    </header>
+    <div class="scroll" id="docsBody"></div>
+  </section>
 </div>
+
+<div id="ov"></div>
 <div id="toast"></div>
 <script src="js/engine.js"></script>
-<script src="js/app.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/core.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/formulas.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/tools2.js"></script>
 <script src="js/ai.js"></script>
 </body>
 </html>
