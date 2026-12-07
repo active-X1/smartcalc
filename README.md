@@ -26,20 +26,5 @@ npm run serve     # open www/ in a browser
 ## Build the APK
 Unchanged: push a tag (`git tag v3.0.0 && git push --tags`) and GitHub Actions builds the APK, or run `npm run apk` locally.
 
-
-## Deploy the web app to Vercel
-
-1. Push this project to a GitHub repository.
-2. Import the repository in Vercel.
-3. Use **Other** as the framework preset.
-4. Set the **Output Directory** to `www`.
-5. Leave the build and install commands empty, then deploy.
-
-The included `vercel.json` sets `www` as the static output directory. Vercel serves the site over HTTPS, which enables the service worker.
-
-## Install SmartCalc Pro
-
-- **iPhone/iPad:** Open the deployed URL in Safari, tap Share, choose **Add to Home Screen**, then tap Add. iOS does not use the Android-style browser install prompt.
-- **Android:** Open the URL in a supported browser and choose **Install app** or **Add to Home screen** when offered.
-
-The PWA caches the app shell and local static files for offline use. AI Study Companion features that depend on remote services still need an internet connection.
+## Publishing on Google Play
+See [docs/PLAY-STORE.md](docs/PLAY-STORE.md). The **Build Play Store AAB** workflow builds a signed `.aab` targeting Android 16 (API 36).

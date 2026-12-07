@@ -67,7 +67,7 @@
     }
     render(); ta.value = prompt; autosize(); send(true);
   }
-  window.SCAI = { ask: askFromTool, onPop(st) { if (!st.dr && drawerOpen()) setDrawer(false); }, onShow() { if (!chat.msgs.length) render(); } };
+  window.SCAI = { closeIfOpen() { if (!drawerOpen()) return false; closeDrawer(); return true; }, ask: askFromTool, onPop(st) { if (!st.dr && drawerOpen()) setDrawer(false); }, onShow() { if (!chat.msgs.length) render(); } };
 
   $('#newChat').onclick = () => { if (busy && ctl) ctl.abort(); chat = fresh(); pending = []; renderAttach(); closeDrawer(); render(); };
   $('#chatList').onclick = async (e) => {

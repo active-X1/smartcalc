@@ -9,6 +9,7 @@
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const I = (n, c) => `<svg class="ic ${c || ''}"><use href="#i-${n}"/></svg>`;
   const SC = { $, $$, ls, esc, I, S: null, listeners: [] };
+  const FLAGS = Object.assign({ support: true }, window.SC_FLAGS || {});
   window.SC = SC;
 
   function toast(m) {
@@ -97,7 +98,8 @@
       $('#ov').append(scr, d);
       requestAnimationFrame(() => { scr.classList.add('on'); d.classList.add('on'); });
       const inp = $('#dlgIn', d); if (inp) { inp.focus(); inp.select(); }
-      const done = (v) => { scr.classList.remove('on'); d.classList.remove('on'); setTimeout(() => { scr.remove(); d.remove(); }, 220); res(v); };
+      const done = (v) => { SC.dlgCancel = null; scr.classList.remove('on'); d.classList.remove('on'); setTimeout(() => { scr.remove(); d.remove(); }, 220); res(v); };
+      SC.dlgCancel = () => done(null);
       scr.onclick = () => done(null);
       d.onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1' ? (inp ? inp.value.trim() : true) : null); };
       if (inp) inp.onkeydown = (e) => { if (e.key === 'Enter') done(inp.value.trim()); };
@@ -135,10 +137,23 @@
   const screens = ['calc', 'tools', 'tool', 'ai', 'docs'];
   let trail = ['calc']; SC.cur = 'calc';
   const show = (n) => { SC.cur = n; screens.forEach((s) => $('#s-' + s).classList.toggle('on', s === n)); if (SC.onShow) SC.onShow(n); };
-  function go(n, x) { trail.push(n); history.pushState({ s: n, d: trail.length - 1, t: x }, '', '#' + n); show(n); }
-  history.replaceState({ s: 'calc', d: 0 }, '', '#calc');
+  function go(n, x) {
+    if (history.state && history.state.s === 'root') { clearTimeout(rootTimer); rootTimer = null; history.pushState({ s: 'calc', d: 0 }, '', '#calc'); trail = ['calc']; }
+    trail.push(n); history.pushState({ s: n, d: trail.length - 1, t: x }, '', '#' + n); show(n); }
+  // History layout:  [root sentinel] → [calculator] → [tools] → …   Back from the calculator lands on the sentinel,
+  // where we ask for a second press before the app is allowed to close.
+  let rootTimer = null;
+  history.replaceState({ s: 'root', d: -1 }, '', location.pathname + location.search);
+  history.pushState({ s: 'calc', d: 0 }, '', '#calc');
+  function rootBack() {
+    toast('Press back again to exit');
+    show('calc'); trail = ['calc'];
+    clearTimeout(rootTimer);
+    rootTimer = setTimeout(() => { rootTimer = null; if (history.state && history.state.s === 'root') { history.pushState({ s: 'calc', d: 0 }, '', '#calc'); show('calc'); } }, 2200);
+  }
   window.addEventListener('popstate', (e) => {
     if (skipPop) { skipPop = false; return; }
+    if (e.state && e.state.s === 'root') { rootBack(); return; }
     if (sheetEl) { closeSheet(true); return; }
     if (e.state && e.state.sh) return;
     const st = e.state || { s: 'calc', d: 0 };
@@ -159,6 +174,24 @@
   $('#toTools').onclick = () => go('tools');
   $('#fabCalc').onclick = $('#fabCalc2').onclick = SC.toCalc;
   $$('[data-back]').forEach((b) => (b.onclick = () => history.back()));
+
+  /* ---------- back button / swipe-back: go back one screen; on the calculator press twice to exit ---------- */
+  let lastBack = 0;
+  function handleBack() {
+    if (SC.dlgCancel) return SC.dlgCancel();
+    if (sheetEl) return closeSheet();
+    if (window.SCAI && window.SCAI.closeIfOpen && window.SCAI.closeIfOpen()) return;
+    if ($('#hist').classList.contains('open')) return $('#histClose').click();
+    if (SC.cur !== 'calc' || trail.length > 1) return history.back();
+    const now = Date.now();
+    if (now - lastBack < 2200) { const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (A && A.exitApp) A.exitApp(); else history.back(); return; }
+    lastBack = now; toast('Press back again to exit');
+  }
+  SC.handleBack = handleBack;
+  try {
+    const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (A && typeof A.addListener === 'function') Promise.resolve(A.addListener('backButton', handleBack)).catch(() => {});
+  } catch (e) { /* plugin not installed: the history-based fallback above still works */ }
 
   /* ---------- settings sheet ---------- */
   const chips = (key, opts, cur) => `<div class="chrow" data-key="${key}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(v) === String(cur) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
@@ -200,7 +233,7 @@
   }
   function openMenu() {
     const r = (id, ico, name, sub) => `<button class="srow" data-id="${id}"><span class="ico">${I(ico)}</span><div><b>${name}</b><small>${sub}</small></div></button>`;
-    sheet('SmartCalc Pro', r('docs', 'book', 'Docs', 'How to use the calculator, tools and AI') + r('support', 'heart', 'Support the developer', 'Send a gift via OPay') + r('settings', 'gear', 'Settings', 'Theme, decimals, number format') + r('about', 'info', 'About', 'Version 3.0.0'), (box) => {
+    sheet('SmartCalc Pro', r('docs', 'book', 'Docs', 'How to use the calculator, tools and AI') + (FLAGS.support ? r('support', 'heart', 'Support the developer', 'Send a gift via OPay') : '') + r('settings', 'gear', 'Settings', 'Theme, decimals, number format') + r('about', 'info', 'About', 'Version 3.0.0'), (box) => {
       box.onclick = (e) => {
         const b = e.target.closest('[data-id]'); if (!b) return;
         const id = b.dataset.id;
@@ -220,6 +253,6 @@
     ['Settings', `<p>Open Settings from the gear on the Tools screen or from the menu. Choose Theme (System default, Dark or Light), decimal places, number format (1,234.5 · 1.234,5 · 1 234,5), angle unit and key vibration.</p>`],
     ['Tips', `<ul><li>Typing <kbd>200 + 10%</kbd> gives 220 — percent after a plus or minus means "of the first number".</li><li>Implicit multiplication works: <kbd>2π</kbd>, <kbd>3(4+1)</kbd>, <kbd>2sin(30)</kbd>.</li><li>Your data stays on your device. The AI key is sent only to OpenRouter.</li></ul>`],
   ];
-  $('#docsBody').innerHTML = '<div class="docs">' + DOCS.map(([t, h], i) => `<details ${i === 0 ? 'open' : ''}><summary>${t}</summary><div>${h}</div></details>`).join('') + `<div class="acts"><button class="pill" id="docSupport">Support the developer</button></div></div>`;
-  $('#docSupport').onclick = openSupport;
+  $('#docsBody').innerHTML = '<div class="docs">' + DOCS.map(([t, h], i) => `<details ${i === 0 ? 'open' : ''}><summary>${t}</summary><div>${h}</div></details>`).join('') + `${FLAGS.support ? '<div class="acts"><button class="pill" id="docSupport">Support the developer</button></div>' : ''}</div>`;
+  if ($('#docSupport')) $('#docSupport').onclick = openSupport;
 })();
